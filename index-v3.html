@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030a1c">
+<title>MA63: Hak Sarawak dan Perjuangan GPS — Versi 3 (9:16)</title>
+<meta name="description" content="Video infografik animasi 60 saat (1080×1920) tentang MA63, peranan GPS dan ekonomi Sarawak. Fakta bersumber, pandangan dilabel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<!--
+  ================================================================
+  MA63: Hak Sarawak dan Perjuangan GPS — VERSI 3
+  Format: 9:16 · 1080×1920 · 60 saat · HTML/CSS/JS tulen (tiada framework)
+  Serasi: Chrome, Safari (macOS & iOS), Edge, Firefox
+
+  Fail audio pilihan (tidak wajib):
+    audio/narasi-v3.mp3  -> jika wujud, narasi rakaman ini digunakan
+                            dan suara TTS pelayar dimatikan secara automatik.
+  Mod rakaman: tambah ?clean=1 pada URL untuk sembunyikan kawalan.
+  ================================================================
+-->
+<style>
+:root{
+  --navy:#0A1A3A; --navy2:#0c2152; --deep:#030a1c;
+  --gold:#D4AF37; --gold2:#F3D27A; --white:#F7F5EF;
+  --serif:"Playfair Display", Georgia, "Times New Roman", serif;
+  --sans:Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;font-family:var(--sans);color:var(--white);
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+#viewport{position:fixed;top:0;left:0;right:0;bottom:0;
+  background:radial-gradient(ellipse at center,#0b1a3d 0%,#000 75%)}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;margin:-960px 0 0 -540px;
+  transform-origin:50% 50%;overflow:hidden;background:var(--deep);
+  box-shadow:0 0 120px rgba(0,0,0,.8)}
+#cv{position:absolute;top:0;left:0;width:1080px;height:1920px;display:block}
+.scene{position:absolute;top:0;left:0;width:1080px;height:1920px;opacity:0;visibility:hidden}
+.layer{position:absolute;top:0;left:0;width:1080px;height:1920px}
+.abs{position:absolute}
+.o0{opacity:0}
+
+/* ---------- Tipografi umum ---------- */
+.kicker{font-size:24px;letter-spacing:8px;font-weight:800;color:var(--gold2);text-transform:uppercase}
+.h-sec{position:absolute;top:120px;left:0;width:1080px;text-align:center}
+.h-sec .h{font-family:var(--serif);font-size:78px;font-weight:800;line-height:1.05;margin-top:12px;
+  text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.goldtext{background:linear-gradient(100deg,#9c7a1c 0%,#F3D27A 30%,#fff3c4 45%,#D4AF37 60%,#8a6a14 100%);
+  background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+
+/* ---------- Kad & label Fakta/Pandangan ---------- */
+.card{position:absolute;background:linear-gradient(160deg,rgba(22,48,106,.86),rgba(6,16,42,.88));
+  border:1px solid rgba(212,175,55,.5);border-radius:24px;padding:30px 36px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.10);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.badge{display:inline-block;font-size:19px;font-weight:800;letter-spacing:3px;padding:7px 16px;border-radius:999px;margin-bottom:14px;line-height:1}
+.badge.fact{background:var(--gold);color:var(--navy)}
+.badge.view{border:2px dashed rgba(247,245,239,.9);color:var(--white);background:rgba(255,255,255,.04)}
+.src{font-size:18px;opacity:.62;margin-top:14px;letter-spacing:.3px;line-height:1.35}
+.big{font-family:var(--serif);font-size:54px;font-weight:800;line-height:1.08}
+.txt{font-size:30px;line-height:1.4}
+.gold{color:var(--gold2)}
+
+/* ---------- Intro ---------- */
+#i-kicker{position:absolute;top:250px;left:0;width:1080px;text-align:center}
+#i-title{position:absolute;top:300px;left:0;width:1080px;text-align:center;font-family:var(--serif);
+  font-size:290px;font-weight:800;line-height:1;letter-spacing:6px}
+#i-title span{display:inline-block}
+#i-line{position:absolute;top:640px;left:240px;width:600px;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold2),transparent);transform-origin:50% 50%}
+#i-sub{position:absolute;top:675px;left:0;width:1080px;text-align:center;font-family:var(--serif);
+  font-size:66px;font-weight:700;line-height:1.15;text-shadow:0 6px 30px rgba(0,0,0,.7)}
+#i-note{position:absolute;top:860px;left:0;width:1080px;text-align:center;font-size:24px;letter-spacing:5px;opacity:.75}
+
+/* ---------- Peta ---------- */
+#m-c1{left:90px;top:330px;width:900px}
+#m-legal{position:absolute;left:90px;top:1590px;width:900px;font-size:18px;opacity:.55;text-align:center;line-height:1.35}
+
+/* ---------- Garis masa ---------- */
+.tnode{position:absolute;left:0;top:0;width:820px;will-change:transform,opacity}
+.tnode .yr{font-family:var(--serif);font-size:150px;font-weight:800;line-height:.9;text-align:center;
+  color:transparent;-webkit-text-stroke:2px rgba(243,210,122,.85);margin-bottom:-26px;position:relative;z-index:0}
+.tnode .card{position:relative;z-index:1;left:auto;top:auto}
+.tnode .d{font-size:26px;letter-spacing:4px;color:var(--gold2);font-weight:800}
+.tnode .ttl{font-size:46px;font-family:var(--serif);font-weight:800;margin:8px 0 10px;line-height:1.1}
+.tnode .ds{font-size:28px;line-height:1.4;opacity:.92}
+
+/* ---------- GPS ---------- */
+#g-core{position:absolute;left:420px;top:400px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#2c55a8,#0A1A3A 70%);border:3px solid var(--gold);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  box-shadow:0 0 70px rgba(212,175,55,.45),inset 0 0 40px rgba(0,0,0,.5)}
+#g-core b{font-family:var(--serif);font-size:72px;line-height:1}
+#g-core small{font-size:19px;letter-spacing:2px;margin-top:8px;color:var(--gold2);font-weight:800}
+.party{position:absolute;left:0;top:0;width:210px;padding:16px 12px;text-align:center;border-radius:18px;
+  background:linear-gradient(160deg,rgba(22,48,106,.92),rgba(6,16,42,.92));border:1px solid rgba(212,175,55,.6);
+  box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.party b{display:block;font-size:42px;color:var(--gold2);font-weight:800;letter-spacing:2px}
+.party small{display:block;font-size:17px;line-height:1.25;opacity:.9;margin-top:4px}
+#g-fact{left:90px;top:720px;width:900px;padding:22px 30px}
+#g-fact .row{display:flex;align-items:center;gap:18px;font-size:25px;line-height:1.35}
+#g-fact .row+.row{margin-top:12px}
+#g-fact .badge{margin:0;flex:none}
+#g-seats{left:90px;top:925px;width:900px}
+#g-dots{display:-webkit-box;display:flex;flex-wrap:wrap;width:830px;margin-top:16px}
+.dot{width:30px;height:30px;border-radius:50%;margin:0 9.5px 10px 0;background:rgba(255,255,255,.13);
+  -webkit-transition:background .25s,box-shadow .25s;transition:background .25s,box-shadow .25s}
+.dot:nth-child(21n){margin-right:0}
+.dot.on{background:radial-gradient(circle at 35% 30%,#fff0b8,#D4AF37 65%);box-shadow:0 0 12px rgba(212,175,55,.65)}
+#g-ma63{left:90px;top:1265px;width:900px;display:flex;align-items:center;gap:30px}
+#g-ma63 svg{flex:none}
+.lg{display:flex;align-items:center;gap:14px;font-size:26px;margin:8px 0}
+.lg i{display:inline-block;width:26px;height:26px;border-radius:7px;flex:none}
+
+/* ---------- Ekonomi ---------- */
+#e-petros{left:90px;top:265px;width:900px}
+#e-chart-t{position:absolute;left:90px;top:610px;width:900px;text-align:center;font-size:26px;letter-spacing:4px;font-weight:800;color:var(--gold2)}
+#e-f1{left:90px;top:1420px;width:435px;padding:24px 26px}
+#e-v1{left:555px;top:1420px;width:435px;padding:24px 26px}
+#e-f1 .txt,#e-v1 .txt{font-size:25px}
+
+/* ---------- Penutup ---------- */
+#o-title{position:absolute;top:250px;left:0;width:1080px;text-align:center;font-family:var(--serif);font-size:200px;font-weight:800;line-height:1}
+#o-tag{position:absolute;top:480px;left:0;width:1080px;text-align:center;font-family:var(--serif);font-size:54px;font-weight:700;line-height:1.2}
+#o-legend{left:90px;top:680px;width:900px}
+#o-legend .row{display:flex;align-items:flex-start;gap:20px;font-size:27px;line-height:1.38}
+#o-legend .row+.row{margin-top:18px}
+#o-legend .badge{flex:none;margin:2px 0 0;width:200px;text-align:center}
+#o-src{left:90px;top:1060px;width:900px;font-size:21px;line-height:1.5}
+#o-pub{position:absolute;left:90px;top:1540px;width:900px;text-align:center;font-size:20px;opacity:.75;letter-spacing:1px}
+
+/* ---------- HUD & sari kata ---------- */
+#hud-l,#hud-r{position:absolute;top:46px;font-size:20px;letter-spacing:4px;font-weight:800;opacity:.85}
+#hud-l{left:54px;color:var(--gold2)}
+#hud-r{right:54px;text-align:right}
+#hud-l:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);
+  margin-right:12px;vertical-align:2px;box-shadow:0 0 10px var(--gold)}
+#caption{position:absolute;left:60px;right:60px;bottom:96px;text-align:center;font-size:36px;line-height:1.5;font-weight:600;
+  text-shadow:0 2px 10px #000;-webkit-transition:opacity .35s;transition:opacity .35s}
+#caption span{background:rgba(3,10,28,.66);padding:8px 18px;border-radius:12px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* ---------- Kesan sinematik ---------- */
+.vignette{position:absolute;top:0;left:0;width:1080px;height:1920px;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.72) 100%)}
+.grain{position:absolute;top:-50%;left:-50%;width:200%;height:200%;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+  -webkit-animation:grain .6s steps(4) infinite;animation:grain .6s steps(4) infinite}
+@-webkit-keyframes grain{0%{-webkit-transform:translate(0,0)}25%{-webkit-transform:translate(-3%,2%)}50%{-webkit-transform:translate(2%,-3%)}75%{-webkit-transform:translate(-2%,-1%)}100%{-webkit-transform:translate(0,0)}}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+.paused .grain{-webkit-animation-play-state:paused;animation-play-state:paused}
+
+/* ---------- Skrin mula ---------- */
+#start{position:absolute;top:0;left:0;width:1080px;height:1920px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(3,10,28,.55);cursor:pointer;z-index:50}
+#start .pb{width:220px;height:220px;border-radius:50%;border:4px solid var(--gold);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 80px rgba(212,175,55,.5);background:rgba(10,26,58,.7)}
+#start .pb:after{content:"";margin-left:18px;border-style:solid;border-width:50px 0 50px 82px;border-color:transparent transparent transparent var(--gold2)}
+#start p{margin-top:40px;font-size:30px;letter-spacing:3px;font-weight:600}
+#start small{margin-top:14px;font-size:22px;opacity:.7}
+#start.hide{display:none}
+
+/* ---------- Kawalan (di luar bingkai video) ---------- */
+#controls{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));-webkit-transform:translateX(-50%);transform:translateX(-50%);
+  display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:16px;
+  background:rgba(6,16,42,.86);border:1px solid rgba(212,175,55,.45);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);z-index:100;
+  width:min(560px,calc(100vw - 20px));-webkit-transition:opacity .4s;transition:opacity .4s}
+#controls button{-webkit-appearance:none;appearance:none;border:1px solid rgba(212,175,55,.55);background:rgba(10,26,58,.9);color:var(--white);
+  font:600 14px var(--sans);padding:9px 11px;border-radius:10px;cursor:pointer;white-space:nowrap;min-width:44px;min-height:40px}
+#controls button:hover{background:#13306b}
+#controls button.on{background:var(--gold);color:var(--navy)}
+#seek{flex:1;min-width:60px;accent-color:#D4AF37;height:28px}
+#tc{font:600 13px var(--sans);min-width:78px;text-align:center;font-variant-numeric:tabular-nums;opacity:.9}
+body.idle #controls{opacity:0}
+body.idle{cursor:none}
+body.clean #controls,body.clean #start{display:none}
+@media (max-width:420px){#controls button{padding:8px 8px;font-size:13px}#tc{display:none}}
+</style>
+</head>
+<body class="paused">
+<div id="viewport">
+<div id="stage" aria-label="Video infografik MA63 9:16">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+
+  <!-- ===== ADEGAN 0: PEMBUKA (0–6 s) ===== -->
+  <section class="scene" id="s-intro">
+    <div class="layer" data-depth="0.6">
+      <div class="kicker" id="i-kicker">Dokumentari Infografik · Sarawak</div>
+      <h1 id="i-title"><span class="goldtext">M</span><span class="goldtext">A</span><span class="goldtext">6</span><span class="goldtext">3</span></h1>
+      <div id="i-line"></div>
+      <h2 id="i-sub">Hak Sarawak dan<br>Perjuangan GPS</h2>
+      <div id="i-note">FAKTA BERSUMBER · PANDANGAN DILABEL</div>
+    </div>
+  </section>
+
+  <!-- ===== ADEGAN 1: PETA (6–12 s) ===== -->
+  <section class="scene" id="s-map">
+    <div class="layer" data-depth="0.5">
+      <div class="h-sec" id="m-head"><div class="kicker">Bab 01 · Geografi</div><div class="h">Bumi Kenyalang</div></div>
+      <div class="card" id="m-c1">
+        <span class="badge fact">FAKTA</span>
+        <div class="big">Terbesar di Malaysia</div>
+        <div class="txt" style="margin-top:8px">Keluasan ±124,450 km² di barat laut Pulau Borneo. Ibu negeri: <b class="gold">Kuching</b>.</div>
+      </div>
+      <div id="m-legal">Peta dipermudahkan daripada koordinat geografi (longitud/latitud) untuk tujuan ilustrasi — bukan peta sempadan rasmi.</div>
+    </div>
+  </section>
+
+  <!-- ===== ADEGAN 2: GARIS MASA (12–32 s) ===== -->
+  <section class="scene" id="s-time">
+    <div class="layer" data-depth="0.3">
+      <div class="h-sec" id="t-head" style="top:110px"><div class="kicker">Bab 02 · Sejarah</div><div class="h">Garis Masa MA63</div></div>
+    </div>
+    <div class="layer" id="t-track">
+      <div class="tnode" data-i="0"><div class="yr">1962</div><div class="card">
+        <span class="badge fact">FAKTA</span><div class="d">1962</div>
+        <div class="ttl">Suruhanjaya Cobbold</div>
+        <div class="ds">Meninjau pandangan penduduk Sarawak dan Borneo Utara tentang cadangan pembentukan Malaysia.</div></div></div>
+      <div class="tnode" data-i="1"><div class="yr">1963</div><div class="card">
+        <span class="badge fact">FAKTA</span><div class="d">9 JULAI 1963 · LONDON</div>
+        <div class="ttl">Perjanjian Malaysia ditandatangani</div>
+        <div class="ds">Oleh United Kingdom, Persekutuan Tanah Melayu, Sarawak, Borneo Utara dan Singapura. Brunei tidak menyertai.</div></div></div>
+      <div class="tnode" data-i="2"><div class="yr">1963</div><div class="card">
+        <span class="badge fact">FAKTA</span><div class="d">22 JULAI 1963</div>
+        <div class="ttl">Sarawak berkerajaan sendiri</div>
+        <div class="ds">Tarikh ini kini disambut sebagai Hari Sarawak.</div></div></div>
+      <div class="tnode" data-i="3"><div class="yr">1963</div><div class="card">
+        <span class="badge fact">FAKTA</span><div class="d">16 SEPTEMBER 1963</div>
+        <div class="ttl">Malaysia ditubuhkan</div>
+        <div class="ds">Sarawak, Sabah (Borneo Utara), Singapura dan Tanah Melayu membentuk Persekutuan Malaysia.</div></div></div>
+      <div class="tnode" data-i="4"><div class="yr">1965</div><div class="card">
+        <span class="badge fact">FAKTA</span><div class="d">9 OGOS 1965</div>
+        <div class="ttl">Singapura keluar</div>
+        <div class="ds">Singapura berpisah dan menjadi negara merdeka.</div></div></div>
+      <div class="tnode" data-i="5"><div class="yr">2022</div><div class="card">
+        <span class="badge fact">FAKTA</span><div class="d">14 DIS 2021 → 11 FEB 2022</div>
+        <div class="ttl">Pindaan Perlembagaan (Akta A1642)</div>
+        <div class="ds">Perkara 1(2) dan 160(2) dipinda: Sabah dan Sarawak disenaraikan sebagai Negeri-negeri Borneo, dan Hari Malaysia ditakrifkan selaras MA63.</div>
+        <div class="src">Lulus sebulat suara di Dewan Rakyat; berkuat kuasa 11 Februari 2022.</div></div></div>
+    </div>
+  </section>
+
+  <!-- ===== ADEGAN 3: PERANAN GPS (32–45 s) ===== -->
+  <section class="scene" id="s-gps">
+    <div class="layer" data-depth="0.35">
+      <div class="h-sec" id="g-head" style="top:110px"><div class="kicker">Bab 03 · Politik</div><div class="h">Peranan GPS</div></div>
+    </div>
+    <div class="layer" data-depth="0.7" id="g-orbit">
+      <div id="g-core"><b class="goldtext">GPS</b><small>12 JUN 2018</small></div>
+      <div class="party" data-p="0"><b>PBB</b><small>Parti Pesaka Bumiputera Bersatu</small></div>
+      <div class="party" data-p="1"><b>SUPP</b><small>Parti Rakyat Bersatu Sarawak</small></div>
+      <div class="party" data-p="2"><b>PRS</b><small>Parti Rakyat Sarawak</small></div>
+      <div class="party" data-p="3"><b>PDP</b><small>Parti Demokratik Progresif</small></div>
+    </div>
+    <div class="layer" data-depth="0.45">
+      <div class="card" id="g-fact">
+        <div class="row"><span class="badge fact">FAKTA</span><span>Empat parti berpangkalan di Sarawak keluar BN dan membentuk GPS pada 12 Jun 2018.</span></div>
+        <div class="row"><span class="badge view">PANDANGAN GPS</span><span>Slogan perjuangan: <b class="gold">“Utamakan Sarawak”</b>.</span></div>
+      </div>
+      <div class="card" id="g-seats">
+        <span class="badge fact">FAKTA</span>
+        <div class="txt"><b>PRN Sarawak ke-12 (Dis 2021):</b> GPS menang <b class="gold"><span id="g-n">0</span> / 82</b> kerusi DUN</div>
+        <div id="g-dots"></div>
+      </div>
+      <div class="card" id="g-ma63">
+        <svg width="270" height="270" viewBox="0 0 270 270" aria-hidden="true">
+          <circle cx="135" cy="135" r="105" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="34"/>
+          <circle id="arc-a" cx="135" cy="135" r="105" fill="none" stroke="#D4AF37" stroke-width="34" transform="rotate(-90 135 135)" stroke-dasharray="0 1000"/>
+          <circle id="arc-b" cx="135" cy="135" r="105" fill="none" stroke="#F7F5EF" stroke-opacity=".75" stroke-width="34" transform="rotate(-90 135 135)" stroke-dasharray="0 1000"/>
+          <text x="135" y="132" text-anchor="middle" fill="#F3D27A" font-family="Playfair Display, Georgia, serif" font-size="74" font-weight="800" id="arc-n">0</text>
+          <text x="135" y="172" text-anchor="middle" fill="#F7F5EF" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" opacity=".85">daripada 29</text>
+        </svg>
+        <div>
+          <span class="badge fact">FAKTA · KENYATAAN KERAJAAN</span>
+          <div class="txt" style="font-size:27px;line-height:1.3"><b>Status perkara rundingan MA63</b> (Sept 2026)</div>
+          <div class="lg"><i style="background:#D4AF37"></i>13 selesai sepenuhnya</div>
+          <div class="lg"><i style="background:rgba(247,245,239,.75)"></i>5 separa / interim</div>
+          <div class="lg"><i style="background:rgba(255,255,255,.12)"></i>11 baki dalam rundingan</div>
+          <div class="src">Sumber: Premier Sarawak, 10 Okt 2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ADEGAN 4: EKONOMI (45–55 s) ===== -->
+  <section class="scene" id="s-econ">
+    <div class="layer" data-depth="0.35">
+      <div class="h-sec" id="e-head" style="top:110px"><div class="kicker">Bab 04 · Ekonomi</div><div class="h">Pembangunan Sarawak</div></div>
+    </div>
+    <div class="layer" data-depth="0.55">
+      <div class="card" id="e-petros">
+        <span class="badge fact">FAKTA</span>
+        <div class="big" style="font-size:50px">Petros: pengagregat gas Sarawak</div>
+        <div class="txt" style="margin-top:10px;font-size:27px">Berkuat kuasa <b class="gold">1 Mac 2025</b> bagi pasaran gas domestik (tidak termasuk LNG). Diakui dalam Deklarasi Bersama Persekutuan–Sarawak, 21 Mei 2025.</div>
+      </div>
+      <div id="e-chart-t">KDNK SARAWAK · RM BILION</div>
+      <div class="card" id="e-f1">
+        <span class="badge fact">FAKTA</span>
+        <div class="txt">Sasaran PCDS 2030 memerlukan purata pertumbuhan <b class="gold">~8% setahun</b>.</div>
+      </div>
+      <div class="card" id="e-v1">
+        <span class="badge view">PANDANGAN</span>
+        <div class="txt">Premier Sarawak: negeri berada di “landasan realistik” ke RM282 bilion.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ADEGAN 5: PENUTUP (55–60 s) ===== -->
+  <section class="scene" id="s-outro">
+    <div class="layer" data-depth="0.4">
+      <div id="o-title" class="goldtext">MA63</div>
+      <div id="o-tag">Hak yang dirunding.<br>Fakta yang disemak.</div>
+      <div class="card" id="o-legend">
+        <div class="row"><span class="badge fact">FAKTA</span><span>Tarikh, undang-undang dan angka daripada sumber rasmi atau media arus perdana.</span></div>
+        <div class="row"><span class="badge view">PANDANGAN</span><span>Slogan, dakwaan atau penilaian sesuatu pihak. Parti lain mempunyai tafsiran berbeza tentang MA63.</span></div>
+      </div>
+      <div class="card" id="o-src">
+        <b class="gold">Sumber utama:</b> Perjanjian Malaysia 1963; Akta Perlembagaan (Pindaan) 2022 (A1642); Pejabat Premier Sarawak &amp; UKAS; Bernama; RTM; Malay Mail; The Star; The Vibes; Borneo Post; dayakdaily. Angka 2025 ialah unjuran; 2030 ialah sasaran.
+      </div>
+      <div id="o-pub"></div>
+    </div>
+  </section>
+
+  <div class="vignette"></div>
+  <div class="grain"></div>
+  <div id="hud-l">MA63 · 1963–2026</div>
+  <div id="hud-r">PEMBUKA</div>
+  <div id="caption"><span></span></div>
+
+  <div id="start" role="button" aria-label="Main video">
+    <div class="pb"></div>
+    <p>KETIK UNTUK MAIN</p>
+    <small>60 saat · Narasi Bahasa Melayu</small>
+  </div>
+</div>
+</div>
+
+<div id="controls" role="toolbar" aria-label="Kawalan video">
+  <button id="b-play" aria-label="Main">▶ Main</button>
+  <button id="b-restart" aria-label="Mula semula">⟲</button>
+  <input id="seek" type="range" min="0" max="60" step="0.01" value="0" aria-label="Kedudukan masa">
+  <span id="tc">00:00 / 01:00</span>
+  <button id="b-voice" class="on" aria-label="Narasi">🔊 BM</button>
+  <button id="b-music" class="on" aria-label="Muzik latar">♪</button>
+</div>
+
+<audio id="narration" preload="auto" playsinline>
+  <source src="audio/narasi-v3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+(function(){
+"use strict";
+
+/* ================================================================
+   1. KONFIGURASI — ubah di sini
+   ================================================================ */
+var CONFIG = {
+  duration: 60,
+  // Jika diedarkan sebagai bahan kempen pilihan raya, isi nama & alamat
+  // pencetak/penerbit di sini (semak keperluan undang-undang semasa).
+  publisher: "Diterbitkan oleh: [NAMA PENERBIT] · [ALAMAT]",
+  ttsRate: 1.05,
+  musicVolume: 0.07
+};
+
+/* Sari kata (s) dan teks sebutan TTS (v). Masa dalam saat. */
+var CUES = [
+  {t:0.6,  s:"MA63: Hak Sarawak dan Perjuangan GPS.",
+           v:"M A 63. Hak Sarawak, dan perjuangan G P S."},
+  {t:6.6,  s:"Sarawak, yang terbesar di Malaysia, terletak di barat laut Pulau Borneo.",
+           v:"Sarawak, yang terbesar di Malaysia, terletak di barat laut Pulau Borneo."},
+  {t:12.4, s:"1962: Suruhanjaya Cobbold meninjau pandangan penduduk Sarawak dan Borneo Utara.",
+           v:"Pada 1962, Suruhanjaya Cobbold meninjau pandangan rakyat Sarawak."},
+  {t:17.4, s:"9 Julai 1963: Perjanjian Malaysia ditandatangani di London.",
+           v:"9 Julai 1963. Perjanjian Malaysia ditandatangani di London."},
+  {t:21.6, s:"22 Julai 1963: Sarawak berkerajaan sendiri. 16 September 1963: Malaysia ditubuhkan.",
+           v:"22 Julai, Sarawak berkerajaan sendiri. 16 September 1963, Malaysia ditubuhkan."},
+  {t:27.6, s:"Pindaan Perlembagaan 2021, berkuat kuasa 11 Februari 2022, menyelaraskan kedudukan Sarawak dengan MA63.",
+           v:"Pindaan Perlembagaan 2021 menyelaraskan kedudukan Sarawak dengan M A 63."},
+  {t:32.4, s:"12 Jun 2018: PBB, SUPP, PRS dan PDP membentuk Gabungan Parti Sarawak.",
+           v:"12 Jun 2018. P B B, S U P P, P R S dan P D P membentuk Gabungan Parti Sarawak."},
+  {t:37.4, s:"PRN 2021: GPS menang 76 daripada 82 kerusi DUN.",
+           v:"Dalam P R N 2021, G P S menang 76 daripada 82 kerusi."},
+  {t:40.8, s:"Menurut Kerajaan Sarawak, 13 daripada 29 perkara MA63 selesai setakat September 2026.",
+           v:"Menurut Kerajaan Sarawak, 13 daripada 29 perkara M A 63 telah selesai."},
+  {t:45.4, s:"Mulai 1 Mac 2025, Petros menjadi pengagregat gas Sarawak.",
+           v:"Mulai Mac 2025, Petros menjadi pengagregat gas Sarawak."},
+  {t:49.4, s:"KDNK Sarawak: RM148.2 bilion (2024). Sasaran 2030: RM282 bilion.",
+           v:"K D N K Sarawak, 148 bilion ringgit pada 2024. Sasaran 2030, 282 bilion."},
+  {t:55.4, s:"Semak fakta. Nilai pandangan. Fahami hak Sarawak.",
+           v:"Semak fakta. Nilai pandangan. Fahami hak Sarawak."}
+];
+
+var CHAPTERS = [[0,"PEMBUKA"],[6,"01 · PETA"],[12,"02 · GARIS MASA"],[32,"03 · PERANAN GPS"],[45,"04 · EKONOMI"],[55,"PENUTUP"]];
+
+/* ================================================================
+   2. UTILITI
+   ================================================================ */
+var W = 1080, H = 1920, DUR = CONFIG.duration;
+function $(id){ return document.getElementById(id); }
+function clamp(v,a,b){ a=a===undefined?0:a; b=b===undefined?1:b; return v<a?a:(v>b?b:v); }
+function lerp(a,b,k){ return a+(b-a)*k; }
+function eio(k){ return k<.5 ? 4*k*k*k : 1-Math.pow(-2*k+2,3)/2; }
+function eout(k){ return 1-Math.pow(1-k,3); }
+function pr(t,a,b){ return clamp((t-a)/(b-a)); }
+function fade(t,a,b,fi,fo){ fi=fi||.6; fo=fo||.6; return Math.min(eout(pr(t,a,a+fi)), 1-eio(pr(t,b-fo,b))); }
+function show(el,o,tf){
+  el.style.opacity = o.toFixed(3);
+  el.style.visibility = o>0.002 ? "visible" : "hidden";
+  if(tf!==undefined){ el.style.webkitTransform = tf; el.style.transform = tf; }
+}
+function rise(el,k,dist){ dist=dist||40; show(el,k,"translateY("+((1-k)*dist).toFixed(1)+"px)"); }
+function mulberry(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function fmt(s){ s=Math.max(0,s); var m=Math.floor(s/60), x=Math.floor(s%60); return (m<10?"0":"")+m+":"+(x<10?"0":"")+x; }
+
+/* ================================================================
+   3. DATA GEOGRAFI — garis luar Sarawak (longitud, latitud)
+   Dipermudahkan daripada koordinat sebenar: pantai Tanjung Datu → Kuching →
+   delta Rajang → Bintulu → Miri, sempadan Brunei, Limbang, Temburong,
+   Lawas, sempadan Sabah dan sempadan Kalimantan.
+   ================================================================ */
+var SARAWAK = [
+ [109.64,2.08],[109.72,1.92],[109.80,1.78],[109.98,1.70],[110.18,1.72],[110.33,1.72],[110.48,1.64],
+ [110.68,1.56],[110.88,1.55],[111.02,1.62],[111.10,1.84],[111.20,2.08],[111.26,2.30],[111.33,2.58],
+ [111.38,2.78],[111.62,2.86],[111.92,2.90],[112.12,2.92],[112.42,2.96],[112.72,3.06],[112.98,3.20],
+ [113.08,3.30],[113.30,3.52],[113.58,3.84],[113.84,4.14],[113.97,4.40],[114.07,4.58],
+ [114.25,4.42],[114.45,4.17],[114.65,4.02],[114.80,4.10],[114.86,4.40],[114.90,4.70],[114.96,4.90],
+ [115.04,4.88],[115.03,4.65],[115.06,4.45],[115.16,4.33],[115.28,4.38],[115.35,4.60],[115.33,4.84],
+ [115.42,4.88],[115.50,4.97],[115.57,5.01],
+ [115.62,4.82],[115.56,4.58],[115.64,4.32],[115.66,4.05],
+ [115.55,3.75],[115.48,3.42],[115.30,3.05],[115.12,2.78],[114.85,2.35],[114.62,2.05],[114.35,1.78],
+ [114.05,1.55],[113.65,1.38],[113.15,1.27],[112.65,1.17],[112.20,1.10],[111.85,1.02],[111.55,1.04],
+ [111.25,0.90],[110.95,0.95],[110.65,1.05],[110.38,1.00],[110.18,1.18],[109.98,1.40],[109.75,1.60],[109.62,1.85]
+];
+var BRUNEI = [[114.07,4.58],[114.25,4.42],[114.45,4.17],[114.65,4.02],[114.80,4.10],[114.86,4.40],[114.90,4.70],
+  [114.96,4.90],[115.05,5.03],[114.85,4.98],[114.60,4.80],[114.30,4.66]];
+var TEMBURONG = [[115.04,4.88],[115.03,4.65],[115.06,4.45],[115.16,4.33],[115.28,4.38],[115.35,4.60],[115.33,4.84],[115.20,4.95]];
+var RAJANG = [[111.30,2.22],[111.55,2.25],[111.82,2.29],[112.15,2.10],[112.55,2.00],[112.93,2.01],[113.35,2.35],[113.78,2.70]];
+var CITIES = [
+  {n:"Kuching", lo:110.35, la:1.55, major:true, cap:true},
+  {n:"Sri Aman", lo:111.46, la:1.24},
+  {n:"Sibu", lo:111.82, la:2.29, major:true},
+  {n:"Kapit", lo:112.93, la:2.01},
+  {n:"Mukah", lo:112.09, la:2.86},
+  {n:"Bintulu", lo:113.04, la:3.16, major:true},
+  {n:"Miri", lo:114.01, la:4.38, major:true},
+  {n:"Limbang", lo:114.99, la:4.72},
+  {n:"Lawas", lo:115.41, la:4.80}
+];
+var LABELS = [
+  {n:"LAUT CHINA SELATAN", lo:111.6, la:4.15, s:24},
+  {n:"BRUNEI", lo:114.52, la:4.58, s:20},
+  {n:"SABAH", lo:115.95, la:4.85, s:22},
+  {n:"KALIMANTAN (INDONESIA)", lo:112.6, la:0.45, s:22}
+];
+var LON0=112.63, LAT0=2.95, SC=140, HEXT=22;
+function wpt(lo,la){ return [(lo-LON0)*SC, -(la-LAT0)*SC]; }
+var SAR = SARAWAK.map(function(p){ return wpt(p[0],p[1]); });
+var BRU = BRUNEI.map(function(p){ return wpt(p[0],p[1]); });
+var TEM = TEMBURONG.map(function(p){ return wpt(p[0],p[1]); });
+var RIV = RAJANG.map(function(p){ return wpt(p[0],p[1]); });
+var CEN = (function(){ var x=0,y=0; SAR.forEach(function(p){x+=p[0];y+=p[1];}); return [x/SAR.length, y/SAR.length]; })();
+
+/* Unjuran 3D: yaw (putaran), tilt (condong), D (jarak kamera), F (fokus) */
+function proj(wx,wy,wz,c){
+  var cs=Math.cos(c.yaw), sn=Math.sin(c.yaw);
+  var x1=wx*cs-wy*sn, y1=wx*sn+wy*cs;
+  var ct=Math.cos(c.tilt), st=Math.sin(c.tilt);
+  var ys=y1*ct-wz*st, d=y1*st+wz*ct;
+  var k=c.F/(c.D-d);
+  return {x:c.cx+x1*k, y:c.cy+ys*k, d:d, k:k};
+}
+
+/* Kunci kamera peta: [masa, cx, cy, yaw, tilt, D, alpha] */
+var MAPKEYS = [
+  [0.0, 540,1290,-0.50,1.22,3400,0.0],
+  [1.2, 540,1270,-0.42,1.15,2900,0.35],
+  [4.2, 540,1210,-0.22,0.96,1750,1.0],
+  [6.2, 540,1180,-0.12,0.88,1520,1.0],
+  [12.0,540,1120, 0.14,0.72,1260,1.0],
+  [13.8,540, 470, 0.10,1.02,2700,0.28],
+  [31.6,540, 450,-0.06,1.02,2700,0.28],
+  [33.4,540, 430,-0.06,1.02,3000,0.0],
+  [54.6,540, 880, 0.22,1.05,2500,0.0],
+  [56.8,540, 860, 0.06,0.80,1850,0.34],
+  [60.0,540, 860,-0.04,0.78,1750,0.34]
+];
+function mapCam(t){
+  var a=MAPKEYS[0], b=MAPKEYS[MAPKEYS.length-1];
+  for(var i=0;i<MAPKEYS.length-1;i++){ if(t>=MAPKEYS[i][0] && t<=MAPKEYS[i+1][0]){ a=MAPKEYS[i]; b=MAPKEYS[i+1]; break; } }
+  if(t>b[0]) a=b;
+  var k = a===b ? 0 : eio(pr(t,a[0],b[0]));
+  return {cx:lerp(a[1],b[1],k), cy:lerp(a[2],b[2],k)+Math.sin(t*.6)*6, yaw:lerp(a[3],b[3],k)+Math.sin(t*.25)*.015,
+          tilt:lerp(a[4],b[4],k), D:lerp(a[5],b[5],k), F:1400, a:lerp(a[6],b[6],k)};
+}
+
+/* ================================================================
+   4. KANVAS: latar, sinaran cahaya, partikel, peta 3D, carta
+   ================================================================ */
+var cv=$("cv"), g=cv.getContext("2d");
+var rnd=mulberry(63);
+function mkParticles(n,front){
+  var a=[]; for(var i=0;i<n;i++){ a.push({x:rnd()*W, y:rnd()*H, z:front?1+rnd()*.4:.2+rnd()*.5,
+    r:front?3+rnd()*5:.8+rnd()*2.2, v:front?.9+rnd()*.8:.2+rnd()*.6, al:front?.05+rnd()*.10:.25+rnd()*.5,
+    ph:rnd()*6.28, gold:rnd()<.55}); } return a;
+}
+var PB=mkParticles(120,false), PF=mkParticles(22,true);
+
+function drawBG(t){
+  var bg=g.createRadialGradient(540,760,60,540,900,1500);
+  bg.addColorStop(0,"#17336f"); bg.addColorStop(.45,"#0A1A3A"); bg.addColorStop(1,"#020713");
+  g.fillStyle=bg; g.fillRect(0,0,W,H);
+  // sinaran cahaya volumetrik
+  g.save(); g.globalCompositeOperation="lighter"; g.translate(540,-140);
+  for(var i=0;i<7;i++){
+    var a=-.54+i*.18+Math.sin(t*.25+i)*.045;
+    g.save(); g.rotate(a);
+    var lg=g.createLinearGradient(0,0,0,1950);
+    lg.addColorStop(0,"rgba(243,210,122,0.11)"); lg.addColorStop(.6,"rgba(243,210,122,0.03)"); lg.addColorStop(1,"rgba(243,210,122,0)");
+    g.fillStyle=lg; g.beginPath(); g.moveTo(-12,0); g.lineTo(12,0); g.lineTo(110+i*10,1950); g.lineTo(-110-i*10,1950); g.closePath(); g.fill();
+    g.restore();
+  }
+  g.restore();
+}
+function drawParticles(t,arr){
+  var sway=Math.sin(t*.35)*40;
+  g.save(); g.globalCompositeOperation="lighter";
+  for(var i=0;i<arr.length;i++){
+    var q=arr[i], y=(q.y-t*q.v*30)%H; if(y<0) y+=H;
+    var x=q.x+sway*q.z+Math.sin(t*.5+q.ph)*8, tw=.55+.45*Math.sin(t*2+q.ph);
+    g.fillStyle=q.gold?"rgba(243,210,122,"+(q.al*tw).toFixed(3)+")":"rgba(255,255,255,"+(q.al*tw).toFixed(3)+")";
+    g.beginPath(); g.arc(x,y,q.r,0,6.2832); g.fill();
+  }
+  g.restore();
+}
+function pathPts(pts){ g.beginPath(); g.moveTo(pts[0].x,pts[0].y); for(var i=1;i<pts.length;i++) g.lineTo(pts[i].x,pts[i].y); g.closePath(); }
+
+function drawMap(t,c){
+  var i,n=SAR.length;
+  g.save(); g.globalAlpha=c.a;
+  // lantai grid
+  g.lineWidth=1; g.strokeStyle="rgba(212,175,55,0.08)";
+  for(i=-12;i<=12;i++){
+    var A=proj(i*85,-1000,0,c), B=proj(i*85,1000,0,c), C=proj(-1000,i*85,0,c), D=proj(1000,i*85,0,c);
+    g.beginPath(); g.moveTo(A.x,A.y); g.lineTo(B.x,B.y); g.moveTo(C.x,C.y); g.lineTo(D.x,D.y); g.stroke();
+  }
+  // jiran (rata)
+  [BRU,TEM].forEach(function(poly){
+    var pp=poly.map(function(p){ return proj(p[0],p[1],0,c); });
+    pathPts(pp); g.fillStyle="rgba(255,255,255,0.05)"; g.fill();
+    g.strokeStyle="rgba(255,255,255,0.22)"; g.lineWidth=1.5; g.stroke();
+  });
+  var top=SAR.map(function(p){ return proj(p[0],p[1],HEXT,c); });
+  var bot=SAR.map(function(p){ return proj(p[0],p[1],0,c); });
+  // bayang
+  g.save(); g.shadowColor="rgba(0,0,0,0.7)"; g.shadowBlur=50; g.shadowOffsetY=30;
+  pathPts(bot); g.fillStyle="rgba(2,7,19,0.9)"; g.fill(); g.restore();
+  // dinding ekstrusi (disusun ikut kedalaman)
+  var walls=[];
+  for(i=0;i<n;i++){ var j=(i+1)%n; walls.push({i:i,j:j,d:(top[i].d+top[j].d+bot[i].d+bot[j].d)/4}); }
+  walls.sort(function(a,b){ return a.d-b.d; });
+  walls.forEach(function(w){
+    var ex=SAR[w.j][0]-SAR[w.i][0], ey=SAR[w.j][1]-SAR[w.i][1], L=Math.sqrt(ex*ex+ey*ey)||1;
+    var sh=clamp(.5+.5*((ey/L)*-.35+(-ex/L)*-.85));
+    var col="rgb("+Math.round(lerp(14,92,sh))+","+Math.round(lerp(26,74,sh))+","+Math.round(lerp(58,30,sh))+")";
+    g.beginPath(); g.moveTo(top[w.i].x,top[w.i].y); g.lineTo(top[w.j].x,top[w.j].y); g.lineTo(bot[w.j].x,bot[w.j].y); g.lineTo(bot[w.i].x,bot[w.i].y); g.closePath();
+    g.fillStyle=col; g.fill(); g.strokeStyle=col; g.lineWidth=1; g.stroke();
+  });
+  // permukaan atas
+  var minY=1e9,maxY=-1e9; top.forEach(function(p){ if(p.y<minY)minY=p.y; if(p.y>maxY)maxY=p.y; });
+  var tg=g.createLinearGradient(0,minY,0,maxY); tg.addColorStop(0,"#21468f"); tg.addColorStop(1,"#0c2152");
+  pathPts(top); g.fillStyle=tg; g.fill();
+  // kontur topografi
+  g.lineWidth=1.4;
+  [0.84,0.68,0.52,0.36,0.2].forEach(function(s,ix){
+    var cp=SAR.map(function(p){ return proj(CEN[0]+(p[0]-CEN[0])*s, CEN[1]+(p[1]-CEN[1])*s, HEXT, c); });
+    pathPts(cp); g.strokeStyle="rgba(243,210,122,"+(0.18-ix*0.025)+")"; g.stroke();
+  });
+  // sapuan cahaya
+  g.save(); pathPts(top); g.clip();
+  var sx=((t*.17)%1.5-.25)*W, sg=g.createLinearGradient(sx-220,0,sx+220,0);
+  sg.addColorStop(0,"rgba(255,255,255,0)"); sg.addColorStop(.5,"rgba(255,244,200,0.22)"); sg.addColorStop(1,"rgba(255,255,255,0)");
+  g.globalCompositeOperation="lighter"; g.fillStyle=sg; g.fillRect(0,0,W,H); g.restore();
+  // Batang Rajang
+  var rv=RIV.map(function(p){ return proj(p[0],p[1],HEXT+.5,c); });
+  g.beginPath(); g.moveTo(rv[0].x,rv[0].y); for(i=1;i<rv.length;i++) g.lineTo(rv[i].x,rv[i].y);
+  g.strokeStyle="rgba(200,225,255,0.55)"; g.lineWidth=2.6; g.lineJoin="round"; g.stroke();
+  // tepi bercahaya
+  g.save(); g.shadowColor="rgba(243,210,122,0.95)"; g.shadowBlur=26;
+  pathPts(top); g.strokeStyle="#F3D27A"; g.lineWidth=3.2; g.stroke(); g.restore();
+  pathPts(bot); g.strokeStyle="rgba(212,175,55,0.35)"; g.lineWidth=1.2; g.stroke();
+
+  // label SARAWAK terukir (pembuka & peta)
+  var lab=fade(t,1.6,12.6,1.2,.8);
+  if(lab>0){
+    var pc=proj(CEN[0]+20,CEN[1]+40,HEXT,c);
+    g.save(); g.globalAlpha=c.a*lab*.55; g.translate(pc.x,pc.y); g.scale(pc.k,pc.k*Math.cos(c.tilt)*1.15);
+    g.font="800 70px 'Playfair Display', Georgia, serif"; g.textAlign="center"; g.textBaseline="middle";
+    g.fillStyle="#F3D27A"; g.fillText("S A R A W A K",0,0); g.restore();
+  }
+  // pin bandar & label jiran
+  var pinOut=1-pr(t,11.8,12.8);
+  if(t>6.8 && pinOut>0){
+    g.textBaseline="alphabetic";
+    LABELS.forEach(function(L){
+      var w=wpt(L.lo,L.la), q=proj(w[0],w[1],0,c), k=eout(pr(t,7.2,8.4))*pinOut;
+      g.globalAlpha=c.a*k*.7; g.font="600 "+L.s+"px Inter, Arial, sans-serif"; g.textAlign="center"; g.fillStyle="#F7F5EF"; g.fillText(L.n,q.x,q.y);
+    });
+    g.globalAlpha=c.a*eout(pr(t,9,10))*pinOut*.7; g.font="italic 600 20px Inter, Arial, sans-serif"; g.fillStyle="#cfe1ff";
+    var rq=proj(RIV[4][0],RIV[4][1],HEXT,c); g.textAlign="center"; g.fillText("Batang Rajang",rq.x,rq.y+30);
+    CITIES.forEach(function(ct,ix){
+      var k=eout(pr(t,7+ix*.32,7.9+ix*.32))*pinOut; if(k<=0) return;
+      var w=wpt(ct.lo,ct.la), b=proj(w[0],w[1],HEXT,c), h=proj(w[0],w[1],HEXT+(ct.major?70:44)*k,c);
+      g.globalAlpha=c.a*k;
+      g.strokeStyle="rgba(243,210,122,0.9)"; g.lineWidth=2; g.beginPath(); g.moveTo(b.x,b.y); g.lineTo(h.x,h.y); g.stroke();
+      var ph=(t*.9+ix*.13)%1;
+      g.strokeStyle="rgba(243,210,122,"+(0.8*(1-ph)).toFixed(3)+")"; g.lineWidth=2;
+      g.beginPath(); g.ellipse ? g.ellipse(b.x,b.y,6+ph*26,(6+ph*26)*Math.cos(c.tilt),0,0,6.2832) : g.arc(b.x,b.y,6+ph*26,0,6.2832); g.stroke();
+      g.fillStyle=ct.cap?"#F3D27A":"#F7F5EF"; g.beginPath(); g.arc(h.x,h.y,ct.major?8:5.5,0,6.2832); g.fill();
+      g.font=(ct.major?"800 30px ":"600 22px ")+"Inter, Arial, sans-serif"; g.textAlign="left";
+      g.fillStyle="rgba(3,10,28,0.65)"; var tw=g.measureText(ct.n).width;
+      g.fillRect(h.x+12,h.y-(ct.major?30:22),tw+14,ct.major?40:30);
+      g.fillStyle=ct.cap?"#F3D27A":"#F7F5EF"; g.fillText(ct.n,h.x+19,h.y+(ct.major?2:1));
+    });
+  }
+  g.restore();
+}
+
+/* ---- Garis masa: kedudukan pseudo-3D (kongsi antara DOM & kanvas) ---- */
+var TL_FOCUS=[13.0,17.6,21.8,24.6,26.4,28.8];
+function tlCam(t){
+  if(t<=TL_FOCUS[0]) return -1.2+1.2*eout(pr(t,12,TL_FOCUS[0]));
+  for(var i=0;i<TL_FOCUS.length-1;i++){
+    if(t<TL_FOCUS[i+1]){ var k=pr(t,TL_FOCUS[i],TL_FOCUS[i+1]); return i+eio(clamp((k-.5)/.5)); }
+  }
+  return 5+(t-TL_FOCUS[5])*.02;
+}
+function tlPos(i,t){
+  var z=(i-tlCam(t))*900, zc=Math.max(z,-640), s=1000/(1000+zc);
+  var side=(i%2?1:-1)*230*clamp(z/900,0,1.5);
+  var vp=600, base=1130;
+  var op=z>=0 ? clamp(1-z/1500)*.9+(z<60?.1:0) : clamp(1+z/420);
+  return {x:540+side*s, y:vp+(base-vp)*s, s:s, op:op, z:z};
+}
+function drawTimelineLine(t,o){
+  g.save(); g.globalAlpha=o; g.globalCompositeOperation="lighter";
+  // rel perspektif
+  g.strokeStyle="rgba(212,175,55,0.10)"; g.lineWidth=2;
+  for(var r=-3;r<=3;r++){ g.beginPath(); g.moveTo(540+r*260,H); g.lineTo(540+r*14,560); g.stroke(); }
+  var pts=[]; for(var i=0;i<6;i++) pts.push(tlPos(i,t));
+  g.lineCap="round"; g.shadowColor="rgba(243,210,122,0.9)"; g.shadowBlur=18;
+  for(i=0;i<5;i++){
+    var a=pts[i], b=pts[i+1], al=Math.min(a.op,b.op); if(al<.02) continue;
+    g.strokeStyle="rgba(243,210,122,"+(.55*al).toFixed(3)+")"; g.lineWidth=Math.max(1.5,5*Math.min(a.s,b.s));
+    g.beginPath(); g.moveTo(a.x,a.y); g.lineTo(b.x,b.y); g.stroke();
+  }
+  g.restore();
+}
+
+/* ---- Carta bar 3D KDNK ---- */
+var BARS=[{y:"2021",v:132,lb:"RM132b"},{y:"2024",v:148.2,lb:"RM148.2b"},{y:"2025",v:154,lb:"~RM154b",tag:"UNJURAN",approx:true},{y:"2030",v:282,lb:"RM282b",tag:"SASARAN PCDS",target:true}];
+var BX=[215,425,635,865];
+function drawBars(t,o){
+  var base=1330, maxH=560, w=140, dx=34, dy=-22, i;
+  g.save(); g.globalAlpha=o;
+  // lantai pantulan
+  var fl=g.createLinearGradient(0,base,0,base+90); fl.addColorStop(0,"rgba(212,175,55,0.18)"); fl.addColorStop(1,"rgba(212,175,55,0)");
+  g.fillStyle=fl; g.fillRect(100,base,880,90);
+  g.strokeStyle="rgba(243,210,122,0.6)"; g.lineWidth=2; g.beginPath(); g.moveTo(100,base); g.lineTo(980,base); g.stroke();
+  var tops=[];
+  for(i=0;i<BARS.length;i++){
+    var B=BARS[i], st=49.6+i*.45, k=eio(pr(t,st,st+1.3)), h=Math.max(2,B.v/282*maxH*k), x=BX[i]-w/2, tp=base-h;
+    tops.push({x:BX[i],y:tp});
+    if(B.target){
+      g.save(); g.setLineDash([10,8]); g.strokeStyle="#F3D27A"; g.lineWidth=3;
+      g.fillStyle="rgba(212,175,55,0.13)"; g.fillRect(x,tp,w,h); g.strokeRect(x,tp,w,h);
+      g.beginPath(); g.moveTo(x,tp); g.lineTo(x+dx,tp+dy); g.lineTo(x+w+dx,tp+dy); g.lineTo(x+w,tp); g.stroke();
+      g.beginPath(); g.moveTo(x+w+dx,tp+dy); g.lineTo(x+w+dx,base+dy); g.lineTo(x+w,base); g.stroke();
+      g.restore();
+    } else {
+      g.fillStyle="#6f560f"; g.beginPath(); g.moveTo(x+w,tp); g.lineTo(x+w+dx,tp+dy); g.lineTo(x+w+dx,base+dy); g.lineTo(x+w,base); g.closePath(); g.fill();
+      g.fillStyle="#f8e29a"; g.beginPath(); g.moveTo(x,tp); g.lineTo(x+dx,tp+dy); g.lineTo(x+w+dx,tp+dy); g.lineTo(x+w,tp); g.closePath(); g.fill();
+      var fg=g.createLinearGradient(x,tp,x,base); fg.addColorStop(0,"#ecc65c"); fg.addColorStop(1,"#94721a");
+      g.fillStyle=fg; g.fillRect(x,tp,w,h);
+      if(B.approx){
+        g.save(); g.beginPath(); g.rect(x,tp,w,h); g.clip(); g.strokeStyle="rgba(10,26,58,0.35)"; g.lineWidth=6;
+        for(var s=-h;s<w+h;s+=22){ g.beginPath(); g.moveTo(x+s,base); g.lineTo(x+s+h,tp); g.stroke(); }
+        g.restore();
+      }
+    }
+    var la=pr(t,st+1.0,st+1.5);
+    g.globalAlpha=o*la; g.textAlign="center"; g.fillStyle="#F7F5EF";
+    g.font="800 34px Inter, Arial, sans-serif"; g.fillText(B.lb,BX[i]+dx/2,tp+dy-18);
+    g.globalAlpha=o*eout(pr(t,st,st+.6));
+    g.font="800 32px Inter, Arial, sans-serif"; g.fillStyle="#F7F5EF"; g.fillText(B.y,BX[i],base+48);
+    if(B.tag){ g.font="800 17px Inter, Arial, sans-serif"; g.fillStyle="#F3D27A"; g.fillText(B.tag,BX[i],base+76); }
+    g.globalAlpha=o;
+  }
+  // trajektori ke sasaran
+  var tk=eio(pr(t,52.2,53.4));
+  if(tk>0){
+    var a=tops[1], b=tops[3];
+    g.save(); g.setLineDash([6,10]); g.strokeStyle="rgba(247,245,239,0.7)"; g.lineWidth=3;
+    g.beginPath(); g.moveTo(a.x+dx/2,a.y+dy); g.lineTo(lerp(a.x,b.x,tk)+dx/2,lerp(a.y,b.y,tk)+dy); g.stroke(); g.restore();
+  }
+  g.restore();
+}
+
+function drawCanvas(t){
+  g.setTransform(1,0,0,1,0,0); g.globalAlpha=1; g.globalCompositeOperation="source-over";
+  drawBG(t);
+  drawParticles(t,PB);
+  var mc=mapCam(t); if(mc.a>0.01) drawMap(t,mc);
+  var ot=fade(t,12,32.4,.6,.8); if(ot>0) drawTimelineLine(t,ot);
+  var ob=fade(t,48.8,55.2,.6,.7); if(ob>0) drawBars(t,ob);
+  drawParticles(t,PF);
+  // suar cahaya pada peralihan adegan
+  [0.4,6.1,12.1,32.1,45.1,55.1].forEach(function(s){
+    var k=pr(t,s,s+.9); if(k<=0||k>=1) return;
+    var a=Math.sin(k*Math.PI)*.35, fx=lerp(-100,1180,k);
+    var fg=g.createRadialGradient(fx,700,0,fx,700,700);
+    fg.addColorStop(0,"rgba(255,240,200,"+a.toFixed(3)+")"); fg.addColorStop(1,"rgba(255,240,200,0)");
+    g.save(); g.globalCompositeOperation="lighter"; g.fillStyle=fg; g.fillRect(0,0,W,H); g.restore();
+  });
+}
+
+/* ================================================================
+   5. ADEGAN DOM
+   ================================================================ */
+var S={intro:$("s-intro"),map:$("s-map"),time:$("s-time"),gps:$("s-gps"),econ:$("s-econ"),outro:$("s-outro")};
+var TNODES=[].slice.call(document.querySelectorAll(".tnode"));
+var PARTIES=[].slice.call(document.querySelectorAll(".party"));
+var LETTERS=[].slice.call(document.querySelectorAll("#i-title span"));
+var DEPTH=[].slice.call(document.querySelectorAll("[data-depth]"));
+var dotsWrap=$("g-dots"), DOTS=[];
+for(var di=0;di<82;di++){ var d=document.createElement("i"); d.className="dot"; dotsWrap.appendChild(d); DOTS.push(d); }
+var lastDots=-1, CIRC=2*Math.PI*105;
+$("o-pub").textContent=CONFIG.publisher;
+
+function sIntro(t){
+  var o=fade(t,0,6.6,.5,1.0); show(S.intro,o); if(o<=0) return;
+  rise($("i-kicker"),eout(pr(t,.3,1.3)),30);
+  LETTERS.forEach(function(el,i){
+    var k=eout(pr(t,.5+i*.16,1.7+i*.16));
+    show(el,k,"translateY("+((1-k)*90).toFixed(1)+"px) scale("+(1.5-.5*k).toFixed(3)+")");
+    el.style.backgroundPosition=((t*18+i*12)%300)+"% 50%";
+  });
+  var lk=eio(pr(t,1.7,2.7)); show($("i-line"),lk,"scaleX("+lk.toFixed(3)+")");
+  rise($("i-sub"),eout(pr(t,2.3,3.3)),40);
+  rise($("i-note"),eout(pr(t,3.3,4.1))*.75,20);
+  var ex=pr(t,5.2,6.6); S.intro.firstElementChild.style.transform=S.intro.firstElementChild.style.webkitTransform=
+    "scale("+(1+ex*.12).toFixed(3)+") translateY("+(-ex*60).toFixed(1)+"px)";
+}
+function sMap(t){
+  var o=fade(t,6.2,12.4,.7,.7); show(S.map,o); if(o<=0) return;
+  rise($("m-head"),eout(pr(t,6.4,7.2)),30);
+  rise($("m-c1"),eout(pr(t,7.4,8.3)),50);
+  show($("m-legal"),eout(pr(t,8.5,9.3))*.55);
+}
+function sTime(t){
+  var o=fade(t,12,32.4,.6,.8); show(S.time,o); if(o<=0) return;
+  rise($("t-head"),eout(pr(t,12.2,13)),30);
+  TNODES.forEach(function(el,i){
+    var p=tlPos(i,t), blur=p.z>350?Math.min(4,(p.z-350)/350):0;
+    el.style.zIndex=String(1000-Math.round(p.z));
+    show(el,p.op,"translate("+(p.x-410).toFixed(1)+"px,"+(p.y-260).toFixed(1)+"px) scale("+p.s.toFixed(4)+")");
+    el.style.webkitFilter=el.style.filter=blur>0.05?"blur("+blur.toFixed(1)+"px)":"none";
+  });
+}
+function sGPS(t){
+  var o=fade(t,32,45.2,.6,.7); show(S.gps,o); if(o<=0) return;
+  rise($("g-head"),eout(pr(t,32.2,33)),30);
+  var ck=eout(pr(t,32.4,33.6)); show($("g-core"),ck,"scale("+(.6+.4*ck).toFixed(3)+")");
+  PARTIES.forEach(function(el,i){
+    var a=t*.55+i*Math.PI/2, dep=Math.sin(a), ap=eout(pr(t,33+i*.3,33.9+i*.3));
+    var x=540+Math.cos(a)*340*(.6+.4*ap), y=520+dep*125, sc=.78+.27*(dep+1)/2;
+    el.style.zIndex=dep>0?"60":"40";
+    show(el,ap*(.55+.45*(dep+1)/2),"translate("+(x-105).toFixed(1)+"px,"+(y-62).toFixed(1)+"px) scale("+sc.toFixed(3)+")");
+  });
+  rise($("g-fact"),eout(pr(t,34.2,35.1)),40);
+  rise($("g-seats"),eout(pr(t,37.1,37.9)),40);
+  var n=Math.round(76*eio(pr(t,37.9,40.1)));
+  if(n!==lastDots){ for(var i=0;i<82;i++){ var on=i<n; if(DOTS[i]._on!==on){ DOTS[i].className=on?"dot on":"dot"; DOTS[i]._on=on; } } $("g-n").textContent=n; lastDots=n; }
+  show($("g-ma63"),eout(pr(t,40.5,41.3)),"translateY("+((1-eout(pr(t,40.5,41.3)))*40).toFixed(1)+"px)");
+  var ka=eio(pr(t,41.2,42.6)), kb=eio(pr(t,42.4,43.4));
+  var la=CIRC*13/29*ka, lb=CIRC*5/29*kb;
+  $("arc-a").setAttribute("stroke-dasharray",la.toFixed(1)+" "+CIRC.toFixed(1));
+  $("arc-b").setAttribute("stroke-dasharray",lb.toFixed(1)+" "+CIRC.toFixed(1));
+  $("arc-b").setAttribute("stroke-dashoffset",(-CIRC*13/29).toFixed(1));
+  $("arc-n").textContent=String(Math.round(13*ka));
+}
+function sEcon(t){
+  var o=fade(t,45,55.2,.6,.7); show(S.econ,o); if(o<=0) return;
+  rise($("e-head"),eout(pr(t,45.2,46)),30);
+  var pk=eout(pr(t,45.6,46.6)); show($("e-petros"),pk,"translateX("+((1-pk)*-80).toFixed(1)+"px)");
+  show($("e-chart-t"),eout(pr(t,49.2,49.9)));
+  rise($("e-f1"),eout(pr(t,52,52.8)),40);
+  rise($("e-v1"),eout(pr(t,52.9,53.7)),40);
+}
+function sOutro(t){
+  var o=eout(pr(t,55,56)); show(S.outro,o); if(o<=0) return;
+  var tk=eout(pr(t,55.1,56.3)); show($("o-title"),tk,"scale("+(1.25-.25*tk).toFixed(3)+")");
+  $("o-title").style.backgroundPosition=((t*18)%300)+"% 50%";
+  rise($("o-tag"),eout(pr(t,55.8,56.7)),30);
+  rise($("o-legend"),eout(pr(t,56.4,57.3)),40);
+  rise($("o-src"),eout(pr(t,57.1,58)),40);
+  show($("o-pub"),eout(pr(t,57.8,58.6))*.75);
+}
+function parallax(t){
+  var px=Math.sin(t*.38)*14, py=Math.cos(t*.29)*10;
+  DEPTH.forEach(function(el){
+    if(el.parentNode===S.intro) return; // pembuka ada transform sendiri
+    var d=parseFloat(el.getAttribute("data-depth"))||0;
+    var tf="translate3d("+(px*d).toFixed(2)+"px,"+(py*d).toFixed(2)+"px,0)";
+    el.style.webkitTransform=tf; el.style.transform=tf;
+  });
+}
+var capEl=$("caption"), capSpan=capEl.firstElementChild, curCap=-2, hudR=$("hud-r"), curCh="";
+function captions(t){
+  var idx=-1; for(var i=0;i<CUES.length;i++){ if(t>=CUES[i].t) idx=i; }
+  if(idx>=0){ var end=(idx<CUES.length-1?CUES[idx+1].t:DUR+1)-.15; if(t>end || t>CUES[idx].t+6.2) idx=-1; }
+  if(idx!==curCap){ curCap=idx; if(idx<0){ capEl.style.opacity="0"; } else { capSpan.textContent=CUES[idx].s; capEl.style.opacity="1"; } }
+  var ch=CHAPTERS[0][1]; CHAPTERS.forEach(function(c){ if(t>=c[0]) ch=c[1]; });
+  if(ch!==curCh){ curCh=ch; hudR.textContent=ch; }
+}
+function render(t){
+  drawCanvas(t); parallax(t);
+  sIntro(t); sMap(t); sTime(t); sGPS(t); sEcon(t); sOutro(t);
+  captions(t);
+}
+
+/* ================================================================
+   6. AUDIO: narasi BM (fail MP3 atau TTS pelayar) + muzik latar WebAudio
+   ================================================================ */
+var audioEl=$("narration"), hasFile=false, voiceOn=true, musicOn=true;
+audioEl.addEventListener("loadedmetadata",function(){ if(audioEl.duration>1) hasFile=true; });
+audioEl.addEventListener("error",function(){ hasFile=false; },true);
+var srcEl=audioEl.querySelector("source"); if(srcEl) srcEl.addEventListener("error",function(){ hasFile=false; });
+
+var synth=window.speechSynthesis||null, voice=null;
+function pickVoice(){
+  if(!synth) return; var vs=synth.getVoices()||[], best=null;
+  for(var i=0;i<vs.length;i++){ var l=(vs[i].lang||"").toLowerCase().replace("_","-");
+    if(l==="ms-my"){ best=vs[i]; break; } if(!best && l.indexOf("ms")===0) best=vs[i]; }
+  if(!best){ for(i=0;i<vs.length;i++){ var l2=(vs[i].lang||"").toLowerCase(); if(l2.indexOf("id")===0){ best=vs[i]; break; } } }
+  voice=best;
+}
+if(synth){ pickVoice(); if("onvoiceschanged" in synth) synth.onvoiceschanged=pickVoice; }
+var spoken=CUES.map(function(){ return false; });
+function speak(text){
+  if(!synth) return;
+  var u=new SpeechSynthesisUtterance(text);
+  u.lang=voice?voice.lang:"ms-MY"; if(voice) u.voice=voice;
+  u.rate=CONFIG.ttsRate; u.pitch=.95; u.volume=1;
+  try{ synth.resume(); }catch(e){}
+  synth.speak(u);
+}
+function ttsReset(t){ if(synth) synth.cancel(); for(var i=0;i<CUES.length;i++) spoken[i]=CUES[i].t<t-.05 && !(t-CUES[i].t<2.5); }
+function ttsTick(t){
+  if(!voiceOn || hasFile || !synth) return;
+  for(var i=0;i<CUES.length;i++){
+    if(!spoken[i] && t>=CUES[i].t && t<CUES[i].t+2.5){ spoken[i]=true; speak(CUES[i].v); }
+  }
+}
+function unlockAudio(){
+  if(synth && !hasFile){ try{ var u=new SpeechSynthesisUtterance(" "); u.volume=0; synth.speak(u); }catch(e){} }
+  if(hasFile){ audioEl.muted=!voiceOn; }
+}
+
+var actx=null, master=null;
+function initMusic(){
+  var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+  if(!actx){
+    actx=new AC(); master=actx.createGain(); master.gain.value=0; master.connect(actx.destination);
+    var lp=actx.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=850; lp.Q.value=.7; lp.connect(master);
+    [55,82.41,110,164.81,220].forEach(function(f,i){
+      var o=actx.createOscillator(); o.type=i%2?"sine":"triangle"; o.frequency.value=f; o.detune.value=(i-2)*5;
+      var gn=actx.createGain(); gn.gain.value=.22/(i+1); o.connect(gn); gn.connect(lp); o.start();
+    });
+    var lfo=actx.createOscillator(), lg=actx.createGain(); lfo.frequency.value=.07; lg.gain.value=380; lfo.connect(lg); lg.connect(lp.frequency); lfo.start();
+  }
+  if(actx.state==="suspended") actx.resume();
+}
+function musicLevel(){
+  if(!actx) return; var v=(playing&&musicOn)?CONFIG.musicVolume:0;
+  master.gain.cancelScheduledValues(actx.currentTime); master.gain.setTargetAtTime(v,actx.currentTime,.4);
+}
+var HITS=[0.4,6.1,12.1,32.1,45.1,55.1], hitDone=HITS.map(function(){return false;});
+function boom(){
+  if(!actx||!musicOn) return; var n=actx.currentTime, o=actx.createOscillator(), gn=actx.createGain();
+  o.type="sine"; o.frequency.setValueAtTime(90,n); o.frequency.exponentialRampToValueAtTime(38,n+1.2);
+  gn.gain.setValueAtTime(.0001,n); gn.gain.exponentialRampToValueAtTime(.22,n+.04); gn.gain.exponentialRampToValueAtTime(.0001,n+1.6);
+  o.connect(gn); gn.connect(actx.destination); o.start(n); o.stop(n+1.7);
+}
+function hitsTick(t){ for(var i=0;i<HITS.length;i++){ if(!hitDone[i] && t>=HITS[i] && t<HITS[i]+.5){ hitDone[i]=true; boom(); } } }
+function hitsReset(t){ for(var i=0;i<HITS.length;i++) hitDone[i]=HITS[i]<t; }
+
+/* ================================================================
+   7. JAM, KAWALAN & SKALA
+   ================================================================ */
+var t=0, playing=false, last=0, dirty=true, started=false, POSTER_T=3.4;
+var bPlay=$("b-play"), seek=$("seek"), tc=$("tc"), startEl=$("start");
+function setPlayUI(){ bPlay.textContent=playing?"❚❚ Jeda":"▶ Main"; bPlay.setAttribute("aria-label",playing?"Jeda":"Main");
+  document.body.classList.toggle("paused",!playing); }
+function play(){
+  if(t>=DUR-.01){ restart(true); return; }
+  startEl.classList.add("hide"); started=true;
+  initMusic(); unlockAudio();
+  playing=true; last=performance.now();
+  ttsReset(t); hitsReset(t);
+  if(hasFile){ try{ audioEl.currentTime=t; }catch(e){} audioEl.muted=!voiceOn; var pp=audioEl.play(); if(pp&&pp.catch) pp.catch(function(){}); }
+  musicLevel(); setPlayUI(); idleArm();
+}
+function pause(){
+  playing=false; if(synth) synth.cancel();
+  // tandakan isyarat semasa belum dituturkan supaya diulang jika disambung segera
+  for(var i=CUES.length-1;i>=0;i--){ if(t>=CUES[i].t){ if(t-CUES[i].t<2.5) spoken[i]=false; break; } }
+  if(hasFile) audioEl.pause();
+  musicLevel(); setPlayUI(); document.body.classList.remove("idle");
+}
+function restart(autoplay){
+  t=0; dirty=true; ttsReset(0); hitsReset(0); lastDots=-1;
+  if(hasFile){ try{ audioEl.currentTime=0; }catch(e){} }
+  if(autoplay||playing){ playing=false; play(); } else { render(0); }
+}
+function seekTo(v){
+  t=clamp(v,0,DUR); dirty=true; ttsReset(t); hitsReset(t); lastDots=-1;
+  if(hasFile){ try{ audioEl.currentTime=t; }catch(e){} }
+}
+bPlay.addEventListener("click",function(){ playing?pause():play(); });
+$("b-restart").addEventListener("click",function(){ restart(true); });
+startEl.addEventListener("click",play);
+seek.addEventListener("input",function(){ seekTo(parseFloat(seek.value)); });
+$("b-voice").addEventListener("click",function(){
+  voiceOn=!voiceOn; this.classList.toggle("on",voiceOn); this.textContent=voiceOn?"🔊 BM":"🔇 BM";
+  if(!voiceOn&&synth) synth.cancel(); if(hasFile) audioEl.muted=!voiceOn;
+});
+$("b-music").addEventListener("click",function(){ musicOn=!musicOn; this.classList.toggle("on",musicOn); musicLevel(); });
+document.addEventListener("keydown",function(e){
+  if(e.target&&e.target.tagName==="INPUT"&&e.key!==" ") return;
+  if(e.key===" "||e.code==="Space"){ e.preventDefault(); playing?pause():play(); }
+  else if(e.key==="r"||e.key==="R"){ restart(true); }
+  else if(e.key==="ArrowRight"){ seekTo(t+5); }
+  else if(e.key==="ArrowLeft"){ seekTo(t-5); }
+});
+document.addEventListener("visibilitychange",function(){ if(document.hidden&&playing) pause(); });
+
+var idleTimer=null;
+function idleArm(){ clearTimeout(idleTimer); document.body.classList.remove("idle"); if(playing) idleTimer=setTimeout(function(){ if(playing) document.body.classList.add("idle"); },2500); }
+["mousemove","touchstart","pointerdown"].forEach(function(ev){ document.addEventListener(ev,idleArm,{passive:true}); });
+
+var stage=$("stage");
+function fit(){
+  var vw=window.innerWidth, vh=window.innerHeight, s=Math.min(vw/W,vh/H);
+  var tf="scale("+s+")"; stage.style.webkitTransform=tf; stage.style.transform=tf; dirty=true;
+}
+window.addEventListener("resize",fit); window.addEventListener("orientationchange",function(){ setTimeout(fit,200); });
+fit();
+
+if(/[?&]clean=1/.test(location.search)) document.body.classList.add("clean");
+
+function frame(now){
+  if(playing){
+    var dt=Math.min(.1,(now-last)/1000); t+=dt;
+    if(hasFile && voiceOn && !audioEl.paused && Math.abs(audioEl.currentTime-t)>.3 && audioEl.currentTime<DUR) t=audioEl.currentTime;
+    if(t>=DUR){ t=DUR; render(t); pause(); }
+    dirty=true; ttsTick(t); hitsTick(t);
+  }
+  last=now;
+  if(dirty){ render(started?t:POSTER_T); seek.value=t.toFixed(2); tc.textContent=fmt(t)+" / "+fmt(DUR); dirty=false; }
+  requestAnimationFrame(frame);
+}
+// bingkai poster sebelum main
+dirty=true; seek.value=0;
+requestAnimationFrame(function(n){ last=n; frame(n); });
+// Pratonton/ujian: ?t=12.5 untuk lompat ke saat tertentu
+var mt=location.search.match(/[?&]t=([\d.]+)/); if(mt){ t=parseFloat(mt[1]); started=true; startEl.classList.add("hide"); dirty=true; }
+})();
+</script>
+</body>
+</html>
