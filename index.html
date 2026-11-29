@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MA63 | Masa Depan Sarawak</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#070d19;color:white;
+ font-family:Arial,sans-serif;
+ display:flex;align-items:center;justify-content:center;
+ min-height:100vh;padding:12px;
+}
+.app{width:100%;max-width:430px}
+.screen{
+ aspect-ratio:9/16;width:100%;
+ background:radial-gradient(ellipse at 50% 35%,#17345a,#091323 65%,#050a12);
+ border:1px solid #b99b53;border-radius:18px;
+ overflow:hidden;position:relative;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:28px;
+}
+.screen:before{
+ content:"";position:absolute;inset:12px;
+ border:1px solid #b99b533d;pointer-events:none;
+}
+.scene{
+ position:absolute;inset:0;padding:35px 25px;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ opacity:0;visibility:hidden;
+ transition:opacity 1s ease;
+}
+.scene.active{opacity:1;visibility:visible}
+.kicker{color:#e5c77d;letter-spacing:4px;font-size:11px}
+h1{font-size:43px;line-height:1.1;margin:18px 0}
+h2{font-size:30px;color:#f3d58b;margin:18px 0}
+p{font-size:16px;line-height:1.65;color:#d5deeb}
+.gold{color:#f3d58b}
+.big{font-size:65px;margin:20px}
+.line{width:65px;height:3px;background:#d5b467;margin:18px auto}
+.map{
+ width:190px;height:120px;margin:25px;
+ border:2px solid #e2c77f;border-radius:55% 35% 50% 35%;
+ transform:rotate(-15deg);
+ background:linear-gradient(135deg,#345c7a,#132b47);
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 35px #d8b96844;
+}
+.map span{transform:rotate(15deg);font-weight:bold;color:#fff}
+.timeline{
+ border-left:2px solid #d7b86d;
+ padding:10px 18px;text-align:left;margin:15px;
+}
+.timeline b{color:#f3d58b}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.stat{
+ background:#ffffff12;border:1px solid #d8bd754d;
+ padding:17px 8px;border-radius:12px;font-size:14px
+}
+.stat strong{display:block;font-size:27px;color:#f3d58b;margin-bottom:7px}
+.footer{
+ position:absolute;bottom:19px;left:0;width:100%;
+ color:#8fa0b8;font-size:10px;letter-spacing:2px
+}
+.progress{height:4px;background:#25354a;margin:12px 0;border-radius:10px;overflow:hidden}
+.bar{height:100%;width:0;background:#e6c579}
+.controls{display:flex;gap:9px;margin-top:10px}
+button{
+ flex:1;padding:14px 5px;border:1px solid #9d8450;
+ background:#14243a;color:white;border-radius:9px;
+ font-size:14px;font-weight:bold
+}
+button:active{background:#34577b}
+.time{text-align:center;color:#b7c4d5;font-size:12px;margin-top:9px}
+@keyframes rise{
+ from{transform:translateY(25px);opacity:0}
+ to{transform:translateY(0);opacity:1}
+}
+.active .animate{animation:rise 1s ease both}
+.active .delay{animation-delay:.5s}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="screen">
+
+<section class="scene active">
+ <div class="kicker animate">DOKUMENTARI SARAWAK</div>
+ <div class="big animate delay">✦</div>
+ <h1 class="animate delay">MA63</h1>
+ <div class="line"></div>
+ <h2 class="animate delay">HAK SARAWAK</h2>
+ <p class="animate delay">Sejarah, perjuangan dan masa depan negeri</p>
+ <div class="footer">SEBUAH PERJALANAN SEJARAH</div>
+</section>
+
+<section class="scene">
+ <div class="kicker">BABAK 02 • SEJARAH</div>
+ <div class="big">📜</div>
+ <h2>PERJANJIAN MALAYSIA 1963</h2>
+ <div class="timeline">
+  <p><b>9 JULAI 1963</b><br>MA63 ditandatangani.</p>
+  <p><b>16 SEPTEMBER 1963</b><br>Malaysia dibentuk.</p>
+ </div>
+ <p>Perjanjian yang menjadi asas pembentukan Malaysia.</p>
+ <div class="footer">SEJARAH YANG MEMBENTUK NEGARA</div>
+</section>
+
+<section class="scene">
+ <div class="kicker">BABAK 03 • PERJUANGAN</div>
+ <div class="big">🏛️</div>
+ <h1>GPS</h1>
+ <h2>GABUNGAN PARTI SARAWAK</h2>
+ <div class="line"></div>
+ <p>Memperjuangkan hak dan kepentingan Sarawak, termasuk pelaksanaan MA63.</p>
+ <p class="gold">Autonomi • Hak • Kepentingan Negeri</p>
+ <div class="footer">SARAWAK FIRST</div>
+</section>
+
+<section class="scene">
+ <div class="kicker">BABAK 04 • MASA DEPAN</div>
+ <h2>EKONOMI SARAWAK</h2>
+ <p>Apakah yang diharapkan rakyat?</p>
+ <div class="stats">
+  <div class="stat"><strong>🏗️</strong>Infrastruktur</div>
+  <div class="stat"><strong>💼</strong>Peluang pekerjaan</div>
+  <div class="stat"><strong>⚡</strong>Tenaga dan industri</div>
+  <div class="stat"><strong>📈</strong>Pertumbuhan ekonomi</div>
+ </div>
+ <p class="gold">Pembangunan yang memberi manfaat kepada rakyat.</p>
+ <div class="footer">ASPIRASI MASA DEPAN</div>
+</section>
+
+<section class="scene">
+ <div class="kicker">BABAK 05 • PERSOALAN</div>
+ <div class="big">🌆</div>
+ <h2>MASA DEPAN SARAWAK</h2>
+ <div class="line"></div>
+ <p>Menurut anda...</p>
+ <h1 style="font-size:29px">
+ Apakah kemajuan ekonomi yang perlu GPS tunaikan?
+ </h1>
+ <p class="gold">Kongsikan pandangan anda.</p>
+ <div class="footer">SUARA RAKYAT • MASA DEPAN SARAWAK</div>
+</section>
+
+</div>
+
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="controls">
+ <button onclick="play()">▶ PLAY</button>
+ <button onclick="pause()">Ⅱ PAUSE</button>
+ <button onclick="restart()">↻ RESTART</button>
+</div>
+<div class="time" id="time">00:00 / 01:00</div>
+</div>
+
+<script>
+const scenes=document.querySelectorAll('.scene');
+const bar=document.getElementById('bar');
+const time=document.getElementById('time');
+let elapsed=0;
+let timer=null;
+const duration=60;
+
+function render(){
+ const index=Math.min(4,Math.floor(elapsed/12));
+ scenes.forEach((s,i)=>{
+  s.classList.toggle('active',i===index);
+ });
+ bar.style.width=(elapsed/duration*100)+'%';
+ const sec=Math.floor(elapsed);
+ time.textContent=
+ String(Math.floor(sec/60)).padStart(2,'0')+':'+
+ String(sec%60).padStart(2,'0')+' / 01:00';
+}
+function play(){
+ if(timer)return;
+ if(elapsed>=60)restart();
+ timer=setInterval(()=>{
+  elapsed=Math.min(60,elapsed+0.1);
+  render();
+  if(elapsed>=60)pause();
+ },100);
+}
+function pause(){
+ clearInterval(timer);
+ timer=null;
+}
+function restart(){
+ pause();
+ elapsed=0;
+ render();
+ play();
+}
+render();
+</script>
+</body>
+</html>
